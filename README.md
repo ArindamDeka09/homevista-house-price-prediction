@@ -42,18 +42,12 @@ An end-to-end **Supervised Machine Learning (Regression)** pipeline built in Pyt
 
 ---
 
-## 3. Model Evaluation & Error Analysis
-
 | Metric | Formula / Meaning | Test Set Result |
 | :--- | :--- | :---: |
-| **R² Score (Coefficient of Determination)** | Proportion of variance in `SalePrice` explained by the model (\(1 - \frac{SS_{\text{res}}}{SS_{\text{tot}}}\)) | **`0.6648`** |
-| **Mean Absolute Error (MAE)** | Average absolute dollar error per property (\(\frac{1}{n}\sum \Vert{}y_i - \hat{y}_i\Vert{}\)) | **`$32,038.26`** |
-| **Root Mean Squared Error (RMSE)** | Square root of average squared errors (\(\sqrt{\frac{1}{n}\sum (y_i - \hat{y}_i)^2}\)), penalizing large outliers | **`$50,708.52`** |
+| **R² Score (Coefficient of Determination)** | Proportion of variance in `SalePrice` explained by the model ($1 - SS_{\text{res}} / SS_{\text{tot}}$) | **`0.6648`** |
+| **Mean Absolute Error (MAE)** | Average absolute dollar error per property ($\frac{1}{n}\sum \|y_i - \hat{y}_i\|$) | **`$32,038.26`** |
+| **Root Mean Squared Error (RMSE)** | Square root of average squared errors ($\sqrt{\frac{1}{n}\sum (y_i - \hat{y}_i)^2}$), penalizing large outliers | **`$50,708.52`** |
 
-### Key Diagnostic Takeaways
-- **Core Market Accuracy:** Actual vs. Predicted scatter plots confirm tight alignment along the ideal y = ŷ diagonal for mid-market homes (`$100,000 – $300,000`).
-- **Tail Under-Prediction (`>$400,000`):** RMSE (`$50.7k`) is noticeably higher than MAE (`$32.0k`) because high-value luxury properties are systematically under-predicted—driven by right-skewness in `SalePrice` and the absence of upper-floor living area (`GrLivArea`) or neighborhood quality ratings in the feature set.
-- **Future Improvements:** Applying a log transformation (`np.log1p(SalePrice)`) to normalize target skewness, introducing interaction terms, or testing regularized models (**Ridge / Lasso Regression**) and tree-based ensembles (**Random Forest / Gradient Boosting**) to capture non-linear price dynamics.
 
 ---
 
