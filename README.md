@@ -20,7 +20,7 @@ An end-to-end **Supervised Machine Learning (Regression)** pipeline built in Pyt
 
 ### A. Exploratory Data Analysis (EDA) & Statistical Insights
 - **Target Skewness Analysis:** Histogram and Kernel Density Estimation (KDE) revealed a **right-skewed distribution** in `SalePrice`—most properties cluster between `$120,000` and `$220,000`, while a long right tail of luxury homes extends past `$700,000`.
-- **Pearson Correlation & Multicollinearity:** Correlation matrix analysis identified `TotalBsmtSF` (r = 0.61), `YearBuilt` (r = 0.52), and `YearRemodAdd` (r = 0.51) as the strongest positive linear drivers of price, while highlighting moderate collinearity (r = 0.59) between original construction year and remodel year.
+- **Pearson Correlation & Multicollinearity:** Correlation matrix analysis identified `TotalBsmtSF` (\(r = 0.61\)), `YearBuilt` (\(r = 0.52\)), and `YearRemodAdd` (\(r = 0.51\)) as the strongest positive linear drivers of price, while highlighting moderate collinearity (\(r = 0.59\)) between original construction year and remodel year.
 
 ### B. Data Preprocessing & Feature Engineering
 - **Missing Value Imputation:**
@@ -38,16 +38,23 @@ An end-to-end **Supervised Machine Learning (Regression)** pipeline built in Pyt
 
 ### D. Model Training: Ordinary Least Squares (OLS) Linear Regression
 - Fits a linear hyperplane \(\hat{y} = \beta_0 + \sum_{j=1}^{47} \beta_j x_j\) by minimizing the **Residual Sum of Squares (RSS)**:
-  \[\text{RSS} = \sum_{i=1}^{n} (y_i - \hat{y}_i)^2\]
+
+\[\text{RSS} = \sum_{i=1}^{n} (y_i - \hat{y}_i)^2\]
 
 ---
 
+## 3. Model Evaluation & Error Analysis
+
 | Metric | Formula / Meaning | Test Set Result |
 | :--- | :--- | :---: |
-| **R² Score (Coefficient of Determination)** | Proportion of variance in `SalePrice` explained by the model ($1 - SS_{\text{res}} / SS_{\text{tot}}$) | **`0.6648`** |
-| **Mean Absolute Error (MAE)** | Average absolute dollar error per property ($\frac{1}{n}\sum \|y_i - \hat{y}_i\|$) | **`$32,038.26`** |
-| **Root Mean Squared Error (RMSE)** | Square root of average squared errors ($\sqrt{\frac{1}{n}\sum (y_i - \hat{y}_i)^2}$), penalizing large outliers | **`$50,708.52`** |
+| **R² Score (Coefficient of Determination)** | Proportion of variance in `SalePrice` explained by the model (\(1 - SS_{\text{res}} / SS_{\text{tot}}\)) | **`0.6648`** |
+| **Mean Absolute Error (MAE)** | Average absolute dollar error per property (\(\frac{1}{n}\sum \Vert{}y_i - \hat{y}_i\Vert{}\)) | **`$32,038.26`** |
+| **Root Mean Squared Error (RMSE)** | Square root of average squared errors (\(\sqrt{\frac{1}{n}\sum (y_i - \hat{y}_i)^2}\)), penalizing large outliers | **`$50,708.52`** |
 
+### Key Diagnostic Takeaways
+- **Core Market Accuracy:** Actual vs. Predicted scatter plots confirm tight alignment along the ideal \(y = \hat{y}\) diagonal for mid-market homes (`$100,000 – $300,000`).
+- **Tail Under-Prediction (`>$400,000`):** RMSE (`$50.7k`) is noticeably higher than MAE (`$32.0k`) because high-value luxury properties are systematically under-predicted—driven by right-skewness in `SalePrice` and the absence of upper-floor living area (`GrLivArea`) or neighborhood quality ratings in the feature set.
+- **Future Improvements:** Applying a log transformation (`np.log1p(SalePrice)`) to normalize target skewness, introducing interaction terms, or testing regularized models (**Ridge / Lasso Regression**) and tree-based ensembles (**Random Forest / Gradient Boosting**) to capture non-linear price dynamics.
 
 ---
 
